@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- Only this folder's own files run. file: is this same folder when the page is opened by double click. scripts/configure.mjs (server project) adds the exact ranking server. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>STAR RAID</title>
+  <meta name="description" content="STAR RAID: jogo de nave em pixel art para jogar no navegador, com chefes, seis naves e oito modos.">
+  <meta name="theme-color" content="#0b0810">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <script src="./js/boot-guard.js"></script>
+  <link rel="stylesheet" href="./css/star-raid.css?v=1bccf8cb96">
+</head>
+<body class="sr-page">
+  <!-- data-site="true" mostra o link "Voltar ao site" no menu -->
+  <div id="star-raid" class="sr" data-screen="menu" data-site="true">
+    <canvas id="sr-backdrop" aria-hidden="true"></canvas>
+
+    <main id="sr-game" hidden aria-label="Partida de STAR RAID">
+      <div class="sr-hud-a">
+        <div class="sr-cell sr-cell-score"><small>Pontos</small><strong data-hud="score">0</strong></div>
+        <div class="sr-cell sr-cell-wave"><small data-hud="waveLabel">Onda</small><strong data-hud="wave">1</strong></div>
+        <div class="sr-cell sr-cell-best" data-hud="bestWrap"><small>Recorde</small><b data-hud="best">0</b></div>
+        <div class="sr-cell sr-cell-mode"><small>Modo</small><b data-hud="modeName"></b></div>
+        <button type="button" class="sr-btn is-icon" data-hud="pause" aria-label="Pausar"><i></i><i></i></button>
+      </div>
+      <div id="sr-area">
+        <div id="sr-stage">
+          <canvas id="sr-canvas" role="img" aria-label="Área de combate"></canvas>
+          <div class="sr-boss" data-hud="boss" hidden><p><strong data-hud="bossName"></strong><span data-hud="bossHint"></span></p><div class="sr-bar"><i data-hud="bossBar"></i></div></div>
+          <div class="sr-combo" data-hud="combo" hidden><strong data-hud="comboN"></strong><span data-hud="comboMul"></span><div class="sr-bar"><i data-hud="comboBar"></i></div></div>
+          <div class="sr-banner" data-hud="banner" aria-live="polite"><strong></strong><span></span></div>
+          <p class="sr-hint" data-hud="hint" aria-live="polite"></p>
+          <p class="sr-count" data-hud="count" aria-hidden="true"></p>
+        </div>
+      </div>
+      <div class="sr-hud-b">
+        <div class="sr-cell sr-cell-hull"><small data-hud="shipName"></small><div class="sr-hull" data-hud="hull" role="img"></div></div>
+        <div class="sr-cell sr-cell-lives" data-hud="livesWrap"><small>Vidas</small><strong data-hud="lives"></strong></div>
+        <div class="sr-cell sr-cell-weapon"><small data-hud="weapon"></small><div class="sr-pips" data-hud="level"></div></div>
+        <div class="sr-cell sr-cell-energy" data-hud="energyWrap"><small data-hud="specialName"></small><div class="sr-bar"><i data-hud="energy"></i></div></div>
+        <ul class="sr-effects" data-hud="effects" aria-label="Efeitos ativos"></ul>
+        <button type="button" class="sr-special" data-hud="special"><span>Especial</span></button>
+      </div>
+    </main>
+
+    <div id="sr-ui"></div>
+    <p id="sr-toast" role="status"></p>
+    <p id="sr-loading">Preparando a nave…</p>
+    <p class="sr-nocss">Faltam arquivos do jogo. Extraia o arquivo .zip inteiro e abra o index.html de dentro da pasta extraída.</p>
+    <noscript><p class="sr-noscript">STAR RAID precisa de JavaScript para funcionar.</p></noscript>
+  </div>
+  <!-- Built from js/main.js by `npm run build`. One classic script, so the page also opens by double click (file://). -->
+  <script src="./js/star-raid.js?v=8980f166d4"></script>
+</body>
+</html>
